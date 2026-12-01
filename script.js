@@ -24,7 +24,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 import { getDatabase, ref, onValue, get, set, update, remove } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-database.js";
 // MODIFICATION: Import Firebase Messaging
-import { getMessaging, getToken, onMessage } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-messaging.js";
+import { getMessaging, getToken, onMessage, isSupported } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-messaging.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCbw3uRsDJroD8Z96aXXpduyIufZrwRhM0",
@@ -43,15 +43,26 @@ auth.languageCode = "en";
 const database = getDatabase(app);
 
 // MODIFICATION: Initialize Messaging
-const messaging = getMessaging(app);
+let messaging = null;
+try {
+  if (await isSupported()) messaging = getMessaging(app);
+} catch (error) {
+  console.warn("Push messaging is not supported on this browser.", error);
+}
 
 // MODIFICATION: Push Notification Setup Function
-async function setupPushNotifications(userUid) {
+async function setupPushNotifications(userUid, { prompt = false } = {}) {
   try {
-    if (!("Notification" in window)) return;
+    if (!messaging || !("Notification" in window)) return "unsupported";
 
-    const permission = await Notification.requestPermission();
-    
+    let permission = Notification.permission;
+    if (permission === "denied") return "denied";
+    // Tanpa tindakan pengguna (tekan butang), hanya muat semula token jika kebenaran sudah diberi.
+    if (permission !== "granted") {
+      if (!prompt) return "idle";
+      permission = await Notification.requestPermission();
+    }
+
     if (permission === "granted") {
       const swRegistration = await navigator.serviceWorker.register('./firebase-messaging-sw.js', {
         scope: './'
@@ -63,19 +74,35 @@ async function setupPushNotifications(userUid) {
       });
 
       if (token) {
-        console.log("FCM Token berjaya didapati:", token);
         // Simpan sebagai senarai multi-token supaya peranti lain tidak terpadam
         await set(ref(database, `users/${userUid}/fcmTokens/${token}`), true);
+        return "enabled";
       }
     }
+    return permission;
   } catch (error) {
     console.error("Ralat mendapatkan token notifikasi:", error);
+    return "error";
   }
 }
 
+window.enablePushNotifications = async function() {
+  const user = auth.currentUser;
+  if (!user) return;
+
+  const result = await setupPushNotifications(user.uid, { prompt: true });
+  const messages = {
+    enabled: "Notifikasi telah diaktifkan pada peranti ini.",
+    denied: "Notifikasi disekat. Benarkan semula dalam tetapan peranti/pelayar.",
+    unsupported: "Notifikasi tidak disokong di sini. Di iPhone: guna iOS 16.4+, tekan Share > Add to Home Screen, kemudian buka app dari ikon.",
+    error: "Gagal mengaktifkan notifikasi. Cuba lagi."
+  };
+  alert(messages[result] || "Kebenaran notifikasi tidak diberi.");
+};
+
 
 // MODIFICATION: Foreground Notification Handler
-onMessage(messaging, (payload) => {
+if (messaging) onMessage(messaging, (payload) => {
   console.log("Mesej diterima di foreground: ", payload);
   const notificationTitle = payload.notification?.title || "Smart Herbs";
   const notificationBody = payload.notification?.body || "Ada kemas kini baharu daripada sistem pengairan.";
@@ -1242,6 +1269,7 @@ window.toggleSettingsMenu = function(event) {
   button.setAttribute("aria-expanded", isOpen ? "true" : "false");
 
   if (isOpen) {
+    settingsMenuOpenedAt = Date.now();
     updateSettingsMenuPosition();
   } else {
     resetSettingsMenuPosition();
@@ -1264,7 +1292,16 @@ window.addEventListener("orientationchange", () => {
   scheduleSettingsMenuPositionUpdate();
   setTimeout(scheduleSettingsMenuPositionUpdate, 180);
 });
-window.addEventListener("scroll", scheduleSettingsMenuPositionUpdate, { passive: true });
+// Auto-hide the Settings menu as soon as the page (or any scrollable panel) is scrolled.
+let settingsMenuOpenedAt = 0;
+function hideSettingsMenuOnScroll(event) {
+  const menu = document.getElementById("settingsMenu");
+  if (!menu?.classList.contains("show")) return;
+  if (menu.contains(event.target)) return;
+  if (Date.now() - settingsMenuOpenedAt < 250) return; // ignore scroll caused by opening
+  closeSettingsMenu();
+}
+window.addEventListener("scroll", hideSettingsMenuOnScroll, { passive: true, capture: true });
 window.visualViewport?.addEventListener("resize", scheduleSettingsMenuPositionUpdate);
 
 document.addEventListener("click", function(event) {
