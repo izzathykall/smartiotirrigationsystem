@@ -4353,3 +4353,89 @@ html[data-theme="night"] .user-management-skeleton-card::after {
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   Theme unification: login / register screen follows Day & Night
+   (Day is the default :root palette; Night uses html[data-theme="night"])
+   ========================================================= */
+html:not([data-theme="night"]) .login-screen {
+  background:
+    radial-gradient(circle at top left, rgba(34, 197, 94, 0.26), transparent 34%),
+    radial-gradient(circle at bottom right, rgba(56, 189, 248, 0.2), transparent 33%),
+    linear-gradient(135deg, var(--bg), var(--bg-2));
+}
+
+html:not([data-theme="night"]) .login-card {
+  color: var(--text);
+  background: var(--surface-strong);
+  border-color: var(--border);
+  box-shadow: 0 32px 90px var(--shadow);
+}
+
+html:not([data-theme="night"]) .login-card::before {
+  background: rgba(34, 197, 94, 0.2);
+}
+
+html:not([data-theme="night"]) .login-card p,
+html:not([data-theme="night"]) .register-note {
+  color: var(--muted) !important;
+}
+
+html:not([data-theme="night"]) .login-field-label {
+  color: var(--muted-strong);
+}
+
+html:not([data-theme="night"]) .login-input {
+  color: var(--text);
+  background: var(--surface-soft);
+  border-color: var(--border-strong);
+}
+
+html:not([data-theme="night"]) .login-input:focus {
+  background: var(--surface-strong);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 5px var(--primary-soft);
+}
+
+html:not([data-theme="night"]) .login-input::placeholder {
+  color: var(--muted);
+}
+
+html:not([data-theme="night"]) .auth-tabs {
+  border-color: var(--border);
+  background: var(--surface-soft);
+}
+
+html:not([data-theme="night"]) .auth-tab {
+  color: var(--muted);
+}
+
+html:not([data-theme="night"]) .auth-tab.active {
+  color: #052e16;
+}
+
+html:not([data-theme="night"]) .forgot-password-btn {
+  color: var(--primary);
+}
+
+html:not([data-theme="night"]) .forgot-password-btn:hover {
+  color: var(--cyan);
+}
+
+html:not([data-theme="night"]) .login-error {
+  color: var(--danger);
+}
+
+html:not([data-theme="night"]) .login-error.success {
+  color: var(--primary);
+}
+
+html:not([data-theme="night"]) .brand-icon::after {
+  border-color: var(--surface-strong);
+}
+
+/* Night: use the same palette variables so both themes share one source */
+html[data-theme="night"] .login-card {
+  background: var(--surface-strong);
+  border-color: var(--border-strong);
+}
