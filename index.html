@@ -21,10 +21,119 @@
 </head>
 
 <body>
+  <!-- Custom SVG icon set (replaces all emoji). Colour icons use gradients, UI icons use currentColor. -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g-green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bbf7d0"/><stop offset="1" stop-color="#16a34a"/></linearGradient>
+      <linearGradient id="g-green-d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></linearGradient>
+      <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0284c7"/></linearGradient>
+      <linearGradient id="g-cyan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5f3fc"/><stop offset="1" stop-color="#0891b2"/></linearGradient>
+      <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset="1" stop-color="#e11d48"/></linearGradient>
+      <linearGradient id="g-amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef08a"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+      <linearGradient id="g-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fed7aa"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
+      <linearGradient id="g-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#64748b"/></linearGradient>
+      <linearGradient id="g-violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ddd6fe"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+      <linearGradient id="g-soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6a77a"/><stop offset="1" stop-color="#92603a"/></linearGradient>
+    </defs>
+
+    <!-- Colour icons -->
+    <symbol id="ic-sprout" viewBox="0 0 24 24">
+      <path d="M12 22v-9" stroke="#15803d" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <path d="M12 13C12 8 8.5 5.2 3.5 5.5c-.3 5 2.6 8.3 8.5 7.5z" fill="url(#g-green)" stroke="#15803d" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M12 11c0-4 3-7 8.5-6.8.3 4.6-2.4 7.6-8.5 6.8z" fill="url(#g-green-d)" stroke="#166534" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M5.5 7.5c2 .8 4 2.5 6.5 5M18.5 6.5c-2.5 1-4.5 2.5-6.5 4.5" stroke="#fff" stroke-opacity=".55" stroke-width="1" stroke-linecap="round" fill="none"/>
+      <ellipse cx="12" cy="21.5" rx="5" ry="1.2" fill="#15803d" opacity=".25"/>
+    </symbol>
+    <symbol id="ic-thermo" viewBox="0 0 24 24">
+      <path d="M9 14.2V5a3 3 0 0 1 6 0v9.2a5 5 0 1 1-6 0z" fill="#fff" fill-opacity=".85" stroke="#be123c" stroke-width="1.4" stroke-linejoin="round"/>
+      <circle cx="12" cy="17.5" r="3.1" fill="url(#g-red)"/>
+      <rect x="11" y="8" width="2" height="9" rx="1" fill="url(#g-red)"/>
+      <path d="M17.5 6h2.5M17.5 9h1.8M17.5 12h2.5" stroke="#be123c" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+    </symbol>
+    <symbol id="ic-drop" viewBox="0 0 24 24">
+      <path d="M12 2.5C9 7 5 10.6 5 14.8a7 7 0 0 0 14 0C19 10.6 15 7 12 2.5z" fill="url(#g-blue)" stroke="#0369a1" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M8.6 14.5a3.6 3.6 0 0 0 2.4 3.4" stroke="#fff" stroke-opacity=".85" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+      <ellipse cx="9.8" cy="10.6" rx="1" ry="1.8" fill="#fff" opacity=".45" transform="rotate(25 9.8 10.6)"/>
+    </symbol>
+    <symbol id="ic-rain" viewBox="0 0 24 24">
+      <path d="M7 15a4.5 4.5 0 0 1-.4-8.98A5.5 5.5 0 0 1 17 7.2 4 4 0 0 1 17 15z" fill="url(#g-slate)" stroke="#475569" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M8 17.5 7 21M12.5 17.5l-1 3.5M17 17.5l-1 3.5" stroke="#0ea5e9" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M8.5 8.5a3.2 3.2 0 0 1 2.6-1.7" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="ic-well" viewBox="0 0 24 24">
+      <path d="M3 9h18v3H3z" fill="url(#g-soil)" stroke="#6b4423" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" fill="#e0f2fe" fill-opacity=".6" stroke="#6b4423" stroke-width="1.3"/>
+      <path d="M5 15.5c2 1.6 5 1.2 7 0s5-1.6 7 0V18c0 1.7-3.1 3-7 3s-7-1.3-7-3z" fill="url(#g-blue)"/>
+      <path d="M12 2v7M12 5l-3 2.5M12 2h5" stroke="#6b4423" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <circle cx="17" cy="4.2" r="1.3" fill="#38bdf8" stroke="#0369a1" stroke-width=".8"/>
+    </symbol>
+    <symbol id="ic-tank" viewBox="0 0 24 24">
+      <path d="M4 6.5c0-1.7 3.6-3 8-3s8 1.3 8 3V18c0 1.7-3.6 3-8 3s-8-1.3-8-3z" fill="url(#g-cyan)" stroke="#0e7490" stroke-width="1.3" stroke-linejoin="round"/>
+      <ellipse cx="12" cy="6.5" rx="8" ry="3" fill="#fff" fill-opacity=".55" stroke="#0e7490" stroke-width="1.2"/>
+      <path d="M4 12c2.5 1.6 5.5 1.6 8 0s5.5-1.6 8 0" stroke="#fff" stroke-opacity=".9" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <path d="M4 16c2.5 1.6 5.5 1.6 8 0s5.5-1.6 8 0" stroke="#fff" stroke-opacity=".55" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="ic-battery" viewBox="0 0 24 24">
+      <rect x="2.5" y="7" width="17" height="10" rx="2.6" fill="#fff" fill-opacity=".8" stroke="#15803d" stroke-width="1.5"/>
+      <path d="M21.5 10.5v3" stroke="#15803d" stroke-width="2" stroke-linecap="round"/>
+      <rect x="4.7" y="9.2" width="3.7" height="5.6" rx="1" fill="url(#g-green-d)"/>
+      <rect x="9.3" y="9.2" width="3.7" height="5.6" rx="1" fill="url(#g-green-d)"/>
+      <rect x="13.9" y="9.2" width="3.4" height="5.6" rx="1" fill="url(#g-green)"/>
+    </symbol>
+    <symbol id="ic-bolt" viewBox="0 0 24 24">
+      <path d="M13.5 2 4.5 13.5H11L9.8 22l9.7-12H13z" fill="url(#g-amber)" stroke="#b45309" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M12.6 4.8 7.4 11.4" stroke="#fff" stroke-opacity=".75" stroke-width="1.2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24">
+      <g stroke="#f59e0b" stroke-width="1.9" stroke-linecap="round">
+        <path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>
+      </g>
+      <circle cx="12" cy="12" r="5" fill="url(#g-amber)" stroke="#d97706" stroke-width="1.3"/>
+      <path d="M9.6 10.4a3 3 0 0 1 2-1.5" stroke="#fff" stroke-opacity=".8" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="ic-plug" viewBox="0 0 24 24">
+      <path d="M8.5 2.5v4.5M15.5 2.5v4.5" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+      <path d="M5.5 7h13v3.5a6.5 6.5 0 0 1-13 0z" fill="url(#g-violet)" stroke="#5b21b6" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M12 17v4.5" stroke="#5b21b6" stroke-width="2" stroke-linecap="round"/>
+      <path d="M13 9.8 10.6 13H13l-1.1 2.8" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </symbol>
+    <symbol id="ic-chart" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="4.5" fill="url(#g-cyan)" opacity=".28"/>
+      <path d="M3.5 20.5h17" stroke="#0e7490" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="5.5" y="13" width="3" height="6" rx="1" fill="url(#g-cyan)" stroke="#0e7490" stroke-width="1"/>
+      <rect x="10.5" y="9.5" width="3" height="9.5" rx="1" fill="url(#g-green-d)" stroke="#166534" stroke-width="1"/>
+      <rect x="15.5" y="6" width="3" height="13" rx="1" fill="url(#g-blue)" stroke="#0369a1" stroke-width="1"/>
+    </symbol>
+    <symbol id="ic-antenna" viewBox="0 0 24 24">
+      <path d="M12 12v9M8 21h8" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="12" cy="10" r="2.3" fill="url(#g-cyan)" stroke="#0e7490" stroke-width="1.2"/>
+      <path d="M7.8 5.8a6 6 0 0 0 0 8.4M16.2 5.8a6 6 0 0 1 0 8.4" stroke="#14b8a6" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+      <path d="M4.9 2.9a10.4 10.4 0 0 0 0 14.2M19.1 2.9a10.4 10.4 0 0 1 0 14.2" stroke="#14b8a6" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".55"/>
+    </symbol>
+    <symbol id="ic-users-color" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.6" fill="url(#g-blue)" stroke="#0369a1" stroke-width="1.2"/>
+      <path d="M2.5 20v-1.2a6.5 6.5 0 0 1 13 0V20z" fill="url(#g-blue)" stroke="#0369a1" stroke-width="1.2" stroke-linejoin="round"/>
+      <circle cx="17" cy="9" r="2.8" fill="url(#g-violet)" stroke="#5b21b6" stroke-width="1.1"/>
+      <path d="M15.600 14.800a5 5 0 0 1 5.900 4.700V20h-5.500" fill="url(#g-violet)" stroke="#5b21b6" stroke-width="1.1" stroke-linejoin="round"/>
+    </symbol>
+
+    <!-- UI icons (currentColor) -->
+    <symbol id="ui-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M17 3v3M15.5 4.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="ui-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></symbol>
+    <symbol id="ui-gear" viewBox="0 0 24 24"><path d="M10.3 2.8h3.4l.6 2.4 1.7.7 2.1-1.3 2.4 2.4-1.3 2.1.7 1.7 2.4.6v3.4l-2.4.6-.7 1.7 1.3 2.1-2.4 2.4-2.1-1.3-1.7.7-.6 2.4h-3.4l-.6-2.4-1.7-.7-2.1 1.3-2.4-2.4 1.3-2.1-.7-1.7-2.4-.6v-3.4l2.4-.6.7-1.7-1.3-2.1 2.4-2.4 2.1 1.3 1.7-.7z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="ui-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.8"/><path d="M2.8 20v-1a6.2 6.2 0 0 1 12.4 0v1M15.800 4.600a3.500 3.500 0 0 1 0 6.600M17 14.400a6 6 0 0 1 4.200 5.600" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ui-upload" viewBox="0 0 24 24"><path d="M12 16V4M6.5 9.5 12 4l5.5 5.5M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ui-trash" viewBox="0 0 24 24"><path d="M5.5 7h13l-1 13a1.5 1.5 0 0 1-1.5 1.4H8a1.5 1.5 0 0 1-1.5-1.4z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M3.5 7h17M9 7V4.5A1.5 1.5 0 0 1 10.500 3h3A1.5 1.5 0 0 1 15 4.500V7M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="ui-logout" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 8l4 4-4 4M20 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ui-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="2"/><path d="m15.500 15.500 5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="ui-left" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ui-right" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ui-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2"/></symbol>
+  </svg>
   <div class="login-screen" id="loginScreen">
     <div class="login-card">
       <div class="login-brand">
-        <div class="brand-icon" aria-hidden="true">🌱</div>
+        <div class="brand-icon" aria-hidden="true"><svg class="svg-icon brand-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-sprout"/></svg></div>
         <div class="login-copy">
           <h2>Smart Irrigation</h2>
           <p>Secure access for realtime monitoring and pump control.</p>
@@ -111,7 +220,7 @@
     <div class="main-area">
       <div class="header">
         <div>
-          <div class="eyebrow">● IoT Smart Irrigation App</div>
+          <div class="eyebrow"><svg class="svg-icon inline-dot" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-dot"/></svg>IoT Smart Irrigation App</div>
           <h1>Smart Irrigation Monitoring System For Leafy Herbs</h1>
           <p>Realtime sensor monitoring, mode switching, pump control, and history data in one clean professional app.</p>
         </div>
@@ -123,7 +232,7 @@
           </div>
 
           <button class="theme-toggle" onclick="toggleTheme()" id="themeButton">
-            🌙 <span id="themeLabel">NIGHT</span>
+            <svg class="svg-icon btn-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-moon"/></svg> <span id="themeLabel">NIGHT</span>
           </button>
 
           <div class="settings-wrap" id="settingsWrap">
@@ -133,14 +242,14 @@
               onclick="toggleSettingsMenu(event)"
               aria-label="Open settings menu"
               aria-expanded="false"
-            >⚙️</button>
+            ><svg class="svg-icon btn-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-gear"/></svg></button>
 
             <div class="settings-menu" id="settingsMenu">
               <div class="settings-menu-title">Settings</div>
-              <button class="settings-menu-btn manage-users-btn" id="manageUsersButton" onclick="openUserManagement()">👥 MANAGE USERS</button>
-              <button class="settings-menu-btn firmware-update-btn" id="firmwareUpdateButton" onclick="openFirmwareUpdate()">⬆ UPDATE</button>
-              <button class="settings-menu-btn delete-history-btn" onclick="deleteAllHistory()">🗑 DELETE ALL HISTORY</button>
-              <button class="settings-menu-btn logout-btn" onclick="logout()">↪ LOG OUT</button>
+              <button class="settings-menu-btn manage-users-btn" id="manageUsersButton" onclick="openUserManagement()"><svg class="svg-icon btn-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-users"/></svg> MANAGE USERS</button>
+              <button class="settings-menu-btn firmware-update-btn" id="firmwareUpdateButton" onclick="openFirmwareUpdate()"><svg class="svg-icon btn-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-upload"/></svg> UPDATE</button>
+              <button class="settings-menu-btn delete-history-btn" onclick="deleteAllHistory()"><svg class="svg-icon btn-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-trash"/></svg> DELETE ALL HISTORY</button>
+              <button class="settings-menu-btn logout-btn" onclick="logout()"><svg class="svg-icon btn-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-logout"/></svg> LOG OUT</button>
             </div>
           </div>
         </div>
@@ -173,7 +282,7 @@
         <div class="grid sensor-data-grid">
           <div class="sensor-card" onclick="openGraph('temperature')">
             <div class="sensor-top">
-              <div class="icon">🌡️</div>
+              <div class="icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-thermo"/></svg></div>
               <div class="chip">LIVE</div>
             </div>
             <div>
@@ -184,7 +293,7 @@
 
           <div class="sensor-card" onclick="openGraph('humidity')">
             <div class="sensor-top">
-              <div class="icon">💧</div>
+              <div class="icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-drop"/></svg></div>
               <div class="chip">LIVE</div>
             </div>
             <div>
@@ -195,7 +304,7 @@
 
           <div class="sensor-card" onclick="openGraph('moisturePercent')">
             <div class="sensor-top">
-              <div class="icon">🌱</div>
+              <div class="icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-sprout"/></svg></div>
               <div class="chip">LIVE</div>
             </div>
             <div>
@@ -206,7 +315,7 @@
 
           <div class="sensor-card" onclick="openGraph('rainState')">
             <div class="sensor-top">
-              <div class="icon">🌧️</div>
+              <div class="icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-rain"/></svg></div>
               <div class="chip">LIVE</div>
             </div>
             <div>
@@ -217,7 +326,7 @@
 
           <div class="sensor-card" onclick="openGraph('borewellLevel')">
             <div class="sensor-top">
-              <div class="icon">🕳️</div>
+              <div class="icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-well"/></svg></div>
               <div class="chip">LIVE</div>
             </div>
             <div class="water-level-wrap">
@@ -236,7 +345,7 @@
 
           <div class="sensor-card" onclick="openGraph('spareTankLevel')">
             <div class="sensor-top">
-              <div class="icon">🚰</div>
+              <div class="icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-tank"/></svg></div>
               <div class="chip">LIVE</div>
             </div>
             <div class="water-level-wrap">
@@ -264,7 +373,7 @@
         <div class="grid power-data-grid">
           <div class="sensor-card power-card" onclick="openGraph('batteryVoltage')">
             <div class="sensor-top">
-              <div class="icon">🔋</div>
+              <div class="icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-battery"/></svg></div>
               <div class="chip">LIVE</div>
             </div>
             <div>
@@ -275,7 +384,7 @@
 
           <div class="sensor-card power-card" onclick="openGraph('chargingCurrent')">
             <div class="sensor-top">
-              <div class="icon">⚡</div>
+              <div class="icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-bolt"/></svg></div>
               <div class="chip">LIVE</div>
             </div>
             <div>
@@ -286,7 +395,7 @@
 
           <div class="sensor-card power-card" onclick="openGraph('chargingPower')">
             <div class="sensor-top">
-              <div class="icon">☀️</div>
+              <div class="icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-sun"/></svg></div>
               <div class="chip">LIVE</div>
             </div>
             <div>
@@ -297,7 +406,7 @@
 
           <div class="sensor-card power-card" onclick="openGraph('solarChargingStatus')">
             <div class="sensor-top">
-              <div class="icon">🔌</div>
+              <div class="icon"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-plug"/></svg></div>
               <div class="chip">LIVE</div>
             </div>
             <div>
@@ -307,7 +416,7 @@
           </div>
         </div>
 
-        <div class="tap-note">📈 Tap any sensor or power card to view history data</div>
+        <div class="tap-note"><svg class="svg-icon inline-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-chart"/></svg> Tap any sensor or power card to view history data</div>
 
         <div class="section-row">
           <div>
@@ -391,7 +500,7 @@
         <div class="user-management-field user-management-search-field">
           <label for="userManagementSearch">Search users</label>
           <div class="user-management-input-shell">
-            <span class="user-management-search-icon" aria-hidden="true">⌕</span>
+            <span class="user-management-search-icon" aria-hidden="true"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-search"/></svg></span>
             <input id="userManagementSearch" type="search" placeholder="Search by name or email" autocomplete="off" disabled>
           </div>
         </div>
@@ -425,7 +534,7 @@
       </div>
 
       <div class="history-controls">
-        <button onclick="moveHistory(-1)">← Older</button>
+        <button onclick="moveHistory(-1)"><svg class="svg-icon btn-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-left"/></svg> Older</button>
 
         <input
           type="range"
@@ -436,7 +545,7 @@
           oninput="slideHistory(this.value)"
         >
 
-        <button onclick="moveHistory(1)">Newer →</button>
+        <button onclick="moveHistory(1)">Newer <svg class="svg-icon btn-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-right"/></svg></button>
 
         <div class="history-info" id="historyInfo">
           Showing latest data
@@ -461,7 +570,7 @@
       </div>
 
       <section class="ota-device-card" aria-label="OTA device connection">
-        <div class="ota-device-icon" aria-hidden="true">📡</div>
+        <div class="ota-device-icon" aria-hidden="true"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ic-antenna"/></svg></div>
         <div class="ota-device-copy">
           <span>Target device</span>
           <strong>ESP32-S3 Smart Irrigation</strong>
@@ -476,7 +585,7 @@
       <form id="firmwareUpdateForm" class="firmware-update-form" onsubmit="uploadFirmware(event)">
         <label class="ota-drop-zone" id="otaDropZone" for="firmwareFile">
           <input id="firmwareFile" type="file" accept=".bin,application/octet-stream" onchange="selectFirmwareFile(this.files[0])">
-          <span class="ota-upload-icon" aria-hidden="true">⬆</span>
+          <span class="ota-upload-icon" aria-hidden="true"><svg class="svg-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ui-upload"/></svg></span>
           <strong>Choose firmware .bin file</strong>
           <span>or drag and drop it here</span>
           <small>ESP32 application image only · maximum 16 MB</small>

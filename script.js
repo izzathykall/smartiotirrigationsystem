@@ -489,6 +489,10 @@ function setUserManagementMetrics(elements, summary = null) {
   if (elements.metricRejected) elements.metricRejected.textContent = String(values.rejected);
 }
 
+function svgIcon(name, extraClass = "") {
+  return `<svg class="svg-icon ${extraClass}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#${name}"/></svg>`;
+}
+
 function createUserManagementEmptyState(title, description, variant = "") {
   const state = document.createElement("div");
   state.className = `user-management-empty${variant ? ` ${variant}` : ""}`;
@@ -496,7 +500,11 @@ function createUserManagementEmptyState(title, description, variant = "") {
   const icon = document.createElement("span");
   icon.className = "user-management-empty-icon";
   icon.setAttribute("aria-hidden", "true");
-  icon.textContent = variant === "error" ? "!" : "👥";
+  if (variant === "error") {
+    icon.textContent = "!";
+  } else {
+    icon.innerHTML = svgIcon("ic-users-color");
+  }
 
   const heading = document.createElement("strong");
   heading.textContent = title;
@@ -1353,8 +1361,8 @@ function setTheme(theme) {
 
   const button = document.getElementById("themeButton");
   button.innerHTML = theme === "night"
-    ? "🌙 <span id='themeLabel'>NIGHT</span>"
-    : "☀️ <span id='themeLabel'>DAY</span>";
+    ? `${svgIcon("ui-moon", "btn-svg")} <span id='themeLabel'>NIGHT</span>`
+    : `${svgIcon("ui-sun", "btn-svg")} <span id='themeLabel'>DAY</span>`;
 
   if (currentGraphField) renderGraph(currentGraphField);
 }
