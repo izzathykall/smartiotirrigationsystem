@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#020617">
 
+  <!-- Ikon Web & iOS -->
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="apple-touch-icon" href="icon.png">
+  <!-- Web App Manifest (Nama: Smart Herbs) -->
+  <link rel="manifest" href="manifest.json">
+
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -127,6 +133,7 @@
             <div class="settings-menu" id="settingsMenu">
               <div class="settings-menu-title">Settings</div>
               <button class="settings-menu-btn manage-users-btn" id="manageUsersButton" onclick="openUserManagement()">👥 MANAGE USERS</button>
+              <button class="settings-menu-btn firmware-update-btn" id="firmwareUpdateButton" onclick="openFirmwareUpdate()">⬆ UPDATE</button>
               <button class="settings-menu-btn delete-history-btn" onclick="deleteAllHistory()">🗑 DELETE ALL HISTORY</button>
               <button class="settings-menu-btn logout-btn" onclick="logout()">↪ LOG OUT</button>
             </div>
@@ -139,7 +146,7 @@
           <div class="mode-top">
             <div>
               <div class="mode-title">System Mode</div>
-              <p class="manual-note" id="modeNote">Loading mode...</p>
+              <p class="manual-note" id="modeNote"></p>
             </div>
 
             <div class="mode-badge auto" id="modeBadge">AUTO</div>
@@ -436,4 +443,80 @@
       </div>
     </div>
   </div>
+
+  <div class="modal" id="firmwareUpdateModal" aria-hidden="true">
+    <div class="modal-content firmware-update-content" role="dialog" aria-modal="true" aria-labelledby="firmwareUpdateTitle">
+      <div class="modal-top firmware-update-header">
+        <div>
+          <span class="firmware-update-eyebrow">Remote OTA deployment</span>
+          <h2 id="firmwareUpdateTitle">ESP32-S3 Firmware Update</h2>
+          <p class="firmware-update-subtitle">Upload a compiled <strong>.bin</strong> file to the Orange Pi server and install it on the ESP32-S3.</p>
+        </div>
+        <button class="close-btn" id="firmwareUpdateCloseButton" type="button" onclick="closeFirmwareUpdate()">Close</button>
+      </div>
+
+      <section class="ota-device-card" aria-label="OTA device connection">
+        <div class="ota-device-icon" aria-hidden="true">📡</div>
+        <div class="ota-device-copy">
+          <span>Target device</span>
+          <strong>ESP32-S3 Smart Irrigation</strong>
+          <small id="otaLastUpdate">Last deployment: —</small>
+        </div>
+        <div class="ota-device-state is-checking" id="otaDeviceState">
+          <span class="ota-state-dot" aria-hidden="true"></span>
+          <span id="otaDeviceStatus">Checking…</span>
+        </div>
+      </section>
+
+      <form id="firmwareUpdateForm" class="firmware-update-form" onsubmit="uploadFirmware(event)">
+        <label class="ota-drop-zone" id="otaDropZone" for="firmwareFile">
+          <input id="firmwareFile" type="file" accept=".bin,application/octet-stream" onchange="selectFirmwareFile(this.files[0])">
+          <span class="ota-upload-icon" aria-hidden="true">⬆</span>
+          <strong>Choose firmware .bin file</strong>
+          <span>or drag and drop it here</span>
+          <small>ESP32 application image only · maximum 16 MB</small>
+        </label>
+
+        <div class="ota-file-card" id="otaFileCard" hidden>
+          <div class="ota-file-icon" aria-hidden="true">BIN</div>
+          <div class="ota-file-copy">
+            <strong id="otaFileName">—</strong>
+            <span id="otaFileSize">—</span>
+          </div>
+          <button type="button" class="ota-remove-file" id="otaRemoveFileButton" onclick="clearFirmwareFile()" aria-label="Remove selected firmware">Remove</button>
+        </div>
+
+        <label class="ota-version-field" for="firmwareVersion">
+          <span>Firmware version <small>(optional)</small></span>
+          <input id="firmwareVersion" type="text" maxlength="40" placeholder="Example: v2.1.0" autocomplete="off">
+        </label>
+
+        <label class="ota-confirm-field" for="firmwareConfirm">
+          <input id="firmwareConfirm" type="checkbox">
+          <span>I understand the ESP32-S3 will restart and may be offline briefly.</span>
+        </label>
+
+        <div class="ota-progress" id="otaProgress" hidden>
+          <div class="ota-progress-copy">
+            <span id="otaProgressLabel">Uploading to Orange Pi…</span>
+            <strong id="otaProgressPercent">0%</strong>
+          </div>
+          <div class="ota-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="otaProgressBar">
+            <span id="otaProgressFill"></span>
+          </div>
+        </div>
+
+        <div class="ota-message" id="otaMessage" role="status" aria-live="polite"></div>
+
+        <div class="ota-actions">
+          <button type="button" class="ota-cancel-btn" id="otaCancelButton" onclick="closeFirmwareUpdate()">Cancel</button>
+          <button type="submit" class="ota-install-btn" id="otaInstallButton" disabled>Upload &amp; Install</button>
+        </div>
+      </form>
+
+      <p class="ota-safety-note">Keep the Orange Pi and ESP32-S3 powered during installation. If installation fails, the currently running firmware remains active.</p>
+    </div>
+  </div>
   <script type="module" src="script.js"></script>
+</body>
+</html>

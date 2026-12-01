@@ -1,0 +1,55 @@
+{
+  "rules": {
+    "users": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('status').val() == 'approved' && (root.child('users').child(auth.uid).child('role').val() == 'administrator')",
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || (root.child('users').child(auth.uid).child('status').val() == 'approved' && (root.child('users').child(auth.uid).child('role').val() == 'administrator')))",
+        ".write": "auth != null && ((root.child('users').child(auth.uid).child('status').val() == 'approved' && (root.child('users').child(auth.uid).child('role').val() == 'administrator')) || (auth.uid == $uid && !data.exists() && newData.child('role').val() == 'viewer' && newData.child('status').val() == 'pending'))",
+        ".validate": "newData.hasChildren(['role', 'status']) && (newData.child('role').val() == 'viewer' || newData.child('role').val() == 'operator' || newData.child('role').val() == 'administrator') && (newData.child('status').val() == 'pending' || newData.child('status').val() == 'approved' || newData.child('status').val() == 'rejected' || newData.child('status').val() == 'disabled')",
+        "fcmTokens": {
+          "$token": {
+            ".write": "auth != null && auth.uid == $uid && root.child('users').child(auth.uid).child('status').val() == 'approved' && (newData.val() == true || !newData.exists())"
+          }
+        }
+      }
+    },
+    "sensor": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('status').val() == 'approved' && (root.child('users').child(auth.uid).child('role').val() == 'viewer' || root.child('users').child(auth.uid).child('role').val() == 'operator' || root.child('users').child(auth.uid).child('role').val() == 'administrator')",
+      ".write": "auth != null && auth.uid == 'GANTI_DENGAN_UID_ESP32'"
+    },
+    "history": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('status').val() == 'approved' && (root.child('users').child(auth.uid).child('role').val() == 'viewer' || root.child('users').child(auth.uid).child('role').val() == 'operator' || root.child('users').child(auth.uid).child('role').val() == 'administrator')",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('status').val() == 'approved' && (root.child('users').child(auth.uid).child('role').val() == 'administrator')",
+      "$historyId": {
+        ".write": "auth != null && auth.uid == 'GANTI_DENGAN_UID_ESP32' && !data.exists() && newData.exists()"
+      }
+    },
+    "control": {
+      ".read": "(auth != null && auth.uid == 'GANTI_DENGAN_UID_ESP32') || (auth != null && root.child('users').child(auth.uid).child('status').val() == 'approved' && (root.child('users').child(auth.uid).child('role').val() == 'viewer' || root.child('users').child(auth.uid).child('role').val() == 'operator' || root.child('users').child(auth.uid).child('role').val() == 'administrator'))",
+      ".write": "(auth != null && auth.uid == 'GANTI_DENGAN_UID_ESP32') || (auth != null && root.child('users').child(auth.uid).child('status').val() == 'approved' && (root.child('users').child(auth.uid).child('role').val() == 'operator' || root.child('users').child(auth.uid).child('role').val() == 'administrator'))",
+      "mode": {
+        ".validate": "newData.isString() && (newData.val() == 'AUTO' || newData.val() == 'MANUAL')"
+      },
+      "pump1": {
+        ".validate": "newData.isString() && (newData.val() == 'ON' || newData.val() == 'OFF')"
+      },
+      "pump2": {
+        ".validate": "newData.isString() && (newData.val() == 'ON' || newData.val() == 'OFF')"
+      }
+    },
+    "debug": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('status').val() == 'approved' && (root.child('users').child(auth.uid).child('role').val() == 'viewer' || root.child('users').child(auth.uid).child('role').val() == 'operator' || root.child('users').child(auth.uid).child('role').val() == 'administrator')",
+      ".write": "auth != null && auth.uid == 'GANTI_DENGAN_UID_ESP32'"
+    },
+    "ota": {
+      ".read": false,
+      ".write": false,
+      "deviceStatus": {
+        ".read": "auth != null && root.child('users').child(auth.uid).child('status').val() == 'approved' && (root.child('users').child(auth.uid).child('role').val() == 'administrator')"
+      },
+      "lastUpdate": {
+        ".read": "auth != null && root.child('users').child(auth.uid).child('status').val() == 'approved' && (root.child('users').child(auth.uid).child('role').val() == 'administrator')"
+      }
+    }
+  }
+}

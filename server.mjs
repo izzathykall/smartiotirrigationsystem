@@ -100,7 +100,7 @@ async function requireAdministrator(req, res, next) {
     const snapshot = await adminDatabase.ref(`users/${decodedToken.uid}`).once("value");
     const profile = snapshot.val() || {};
     const role = String(profile.role || "").trim().toLowerCase();
-    const status = String(profile.status || "approved").trim().toLowerCase();
+    const status = String(profile.status || "pending").trim().toLowerCase();
 
     if (status !== "approved" || role !== "administrator") {
       res.status(403).json({ ok: false, message: "Administrator access is required for firmware updates." });

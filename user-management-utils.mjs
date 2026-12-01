@@ -3,7 +3,7 @@ const USER_STATUS_ORDER = { pending: 0, approved: 1, rejected: 2 };
 
 export function normalizeUserStatus(profile = {}) {
   const status = String(profile?.status || "").trim().toLowerCase();
-  return VALID_USER_STATUSES.has(status) ? status : "approved";
+  return VALID_USER_STATUSES.has(status) ? status : "pending";
 }
 
 function initialsFromText(value = "") {
