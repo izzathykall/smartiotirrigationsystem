@@ -4439,3 +4439,83 @@ html[data-theme="night"] .login-card {
   background: var(--surface-strong);
   border-color: var(--border-strong);
 }
+
+/* =========================================================
+   Theme unification: Settings menu
+   One shared look for every action (Manage Users, Update,
+   Delete History, Notifications, Log out). Danger actions
+   use the theme's danger colour. Follows Day & Night.
+   ========================================================= */
+.settings-menu .settings-menu-btn {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100% !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  margin: 0 0 8px;
+  padding: 0 12px !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-soft);
+  color: var(--text);
+  box-shadow: none !important;
+  font-family: inherit;
+  font-size: 11px !important;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.settings-menu .settings-menu-btn:last-child {
+  margin-bottom: 0;
+}
+
+.settings-menu .settings-menu-btn:not(:disabled):hover {
+  transform: translateY(-1px);
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  box-shadow: none !important;
+}
+
+.settings-menu .settings-menu-btn.delete-history-btn,
+.settings-menu .settings-menu-btn.logout-btn {
+  color: var(--danger);
+  background: transparent;
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+}
+
+.settings-menu .settings-menu-btn.delete-history-btn:not(:disabled):hover,
+.settings-menu .settings-menu-btn.logout-btn:not(:disabled):hover {
+  color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  border-color: var(--danger);
+}
+
+.settings-menu .settings-menu-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Let the Settings menu extend below the header instead of being clipped.
+   The decorative glow moves from ::after into the header background so the
+   header no longer needs overflow:hidden. */
+.header {
+  overflow: visible !important;
+  z-index: 20;
+  background:
+    radial-gradient(circle at 100% 0, rgba(34, 197, 94, 0.30), transparent 48%),
+    linear-gradient(135deg, rgba(34, 197, 94, 0.22), rgba(56, 189, 248, 0.10)),
+    var(--surface) !important;
+}
+
+.header::after {
+  display: none;
+}

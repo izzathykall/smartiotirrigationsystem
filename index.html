@@ -1,9 +1,14 @@
 <!DOCTYPE html>
 <html data-theme="night">
 <head>
+  <meta charset="UTF-8">
   <title>ESP32-S3 Smart Irrigation</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#020617">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Smart Herbs">
 
   <!-- Ikon Web & iOS -->
   <link rel="icon" type="image/png" href="icon.png">
@@ -135,6 +140,7 @@
               <button class="settings-menu-btn manage-users-btn" id="manageUsersButton" onclick="openUserManagement()">👥 MANAGE USERS</button>
               <button class="settings-menu-btn firmware-update-btn" id="firmwareUpdateButton" onclick="openFirmwareUpdate()">⬆ UPDATE</button>
               <button class="settings-menu-btn delete-history-btn" onclick="deleteAllHistory()">🗑 DELETE ALL HISTORY</button>
+              <button class="settings-menu-btn notification-btn" id="notificationButton" onclick="enablePushNotifications()">🔔 ENABLE NOTIFICATIONS</button>
               <button class="settings-menu-btn logout-btn" onclick="logout()">↪ LOG OUT</button>
             </div>
           </div>
